@@ -1,0 +1,9 @@
+Package: com.claudetok.tweak
+Name: ClaudeTok
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Claude-style settings, feed animation and privacy tools for TikTok
+Maintainer: you
+Author: you
+Section: Tweaks
+Depends: mobilesubstrate
