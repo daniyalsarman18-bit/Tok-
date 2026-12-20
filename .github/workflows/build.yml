@@ -1,0 +1,28 @@
+name: Build ClaudeTok
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: brew install ldid make
+      - name: Install Theos
+        run: |
+          git clone --recursive --depth=1 https://github.com/theos/theos.git $HOME/theos
+          git clone --depth=1 https://github.com/theos/sdks.git $HOME/sdks
+          cp -R $HOME/sdks/*.sdk $HOME/theos/sdks/
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+      - name: Build
+        run: gmake FINALPACKAGE=1
+      - name: Collect
+        run: |
+          mkdir out
+          find .theos -name "ClaudeTok.dylib" -exec cp {} out/ \;
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeTok-dylib
+          path: out/ClaudeTok.dylib
